@@ -1,0 +1,23 @@
+LET'S FISH PORTABLE v1.0 - RELEASE CANDIDATE
+=============================================
+
+Milestone 10 - final release preparation:
+- Updated project and build/package labels to version 1.0.
+- Added assembly, file, and package version metadata.
+- Updated the GitHub Actions artifact name to v1.0.
+- Reworked README into a release-candidate guide.
+- Added a final acceptance checklist for build, runtime, game, privacy,
+  and compatibility testing.
+- Clearly distinguishes source-package preparation from a tested binary.
+
+Known limitations:
+- No Windows compilation has been performed in this environment.
+- The GitHub Actions workflow has not been executed here.
+- Application launch, sign-in, and gameplay remain untested.
+- Windows 10/11 are the recommended targets.
+- Windows 7 SP1/8/8.1 are experimental with obsolete WebView2 Runtime 109.
+- Windows Vista is unsupported.
+
+Release gate:
+Do not call this a tested final release until the v1.0 Windows build passes
+and the acceptance checklist is completed on real Windows hardware.

@@ -1,0 +1,38 @@
+LET'S FISH PORTABLE v1.0 - RELEASE ACCEPTANCE RECORD
+=====================================================
+
+Build environment
+-----------------
+Windows edition/build:
+Architecture:
+Visual Studio / MSBuild version:
+.NET Framework 4.8 targeting pack:
+WebView2 Runtime version:
+
+Build and packaging
+-------------------
+[ ] Build completed successfully
+[ ] Required WebView2 files present
+[ ] Verify-Release.bat passed
+[ ] Package-Release.bat passed
+[ ] ZIP extracted to a clean folder
+
+Runtime tests
+-------------
+[ ] Application starts
+[ ] WebView2 initializes
+[ ] Official HTTPS game page loads
+[ ] Sign-in tested
+[ ] Reload tested
+[ ] Fullscreen tested
+[ ] Profile persistence tested
+[ ] Diagnostic log reviewed
+
+Result
+------
+Overall result: NOT TESTED
+Tester/date:
+Notes:
+
+Privacy reminder: do not attach UserData to bug reports. Review startup.log
+before sharing because it may contain local file paths.
