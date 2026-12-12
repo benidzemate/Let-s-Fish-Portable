@@ -24,7 +24,7 @@ jobs:
       - name: Stage and package release
         shell: pwsh
         run: |
-          $source = Join-Path $PWD 'bin\Release\net48'
+          $source = Join-Path $PWD 'bin\x64\Release\net48'
           $release = Join-Path $PWD 'Release\LetsFishPortable'
           $exe = Join-Path $source 'LetsFish.exe'
           if (-not (Test-Path $exe)) {
