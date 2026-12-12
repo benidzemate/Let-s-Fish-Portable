@@ -1,0 +1,50 @@
+name: Build Let's Fish Portable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages and build
+        run: msbuild LetsFishPortable.csproj /restore /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Stage and package release
+        shell: pwsh
+        run: |
+          $source = Join-Path $PWD 'bin\Release\net48'
+          $release = Join-Path $PWD 'Release\LetsFishPortable'
+          $exe = Join-Path $source 'LetsFish.exe'
+          if (-not (Test-Path $exe)) {
+            throw "Build did not produce $exe"
+          }
+          if (Test-Path $release) {
+            Remove-Item $release -Recurse -Force
+          }
+          New-Item -ItemType Directory -Path $release -Force | Out-Null
+          Copy-Item (Join-Path $source '*') $release -Recurse -Force
+          Copy-Item README.txt (Join-Path $release 'README.txt') -Force
+          New-Item -ItemType Directory -Path (Join-Path $release 'UserData') -Force | Out-Null
+          $zip = Join-Path $PWD 'Release\LetsFishPortable-v1.0-win-x64.zip'
+          Compress-Archive -Path (Join-Path $release '*') -DestinationPath $zip -Force
+          Get-FileHash $zip -Algorithm SHA256 | Format-List
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LetsFishPortable-v1.0-win-x64
+          path: Release/LetsFishPortable-v1.0-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
